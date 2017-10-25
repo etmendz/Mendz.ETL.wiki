@@ -3,7 +3,7 @@ Provides APIs for developing extract, transform and load (ETL) solutions.
 ## Announcements
 Date | Description
 ---- | -----------
-10/24/2017 | Release v1.0.0.
+10/24/2017 | Released v1.0.0.
 ## Namespace
 Mendz.ETL
 ### Contents
