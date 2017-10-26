@@ -12,14 +12,16 @@ void SplitRoute(ISourceAdapter, List&lt;(IMapper, ITargetAdapter)&gt;) | Split r
 void JoinRoute(IJoiner, List&lt;ISourceAdapter&gt;, IMapper, ITargetAdapter) | Joins a collection of sources then routes the result via mapper to target.
 void JoinSplitRoute(IJoiner, List&lt;ISourceAdapter&gt;, List&lt;(IMapper, ITargetAdapter)&gt;) | Joins a collection of sources then split routes the result to a collection of targets.
 ## Remarks
-Using Mendz.ETL, you create the ingredients by implementing source adapters, mappers, target adapters, validators and joiners. The Router provides the basic set of methods to put these ingredients together and execute the ETL. The most basic is to Route() the ingredients, which is basically a call to target.Load(mapper.Transform(source.Extract(source), ...)).
+Using Mendz.ETL, you create the ingredients by implementing source adapters, mappers, target adapters, validators and joiners. The Router provides the basic set of methods to put these ingredients together and execute the ETL.
 
-Use ChainRoute() when you want to chain the ETL. This means that the target is used as a source to a next target, then to the next, and so on. The requirement here is that the targets are ISourceable, which allows the target to return its ISourceTarget counterpart.
+The most basic is to **Route()** the ingredients, which is internally a simple call to target.Load(mapper.Transform(source.Extract(source), ...)).
 
-Use MergeRoute() when you want to merge multiple sources to a single target. Each source should be paired with a mapper that returns an output compatible with the target.
+Use **ChainRoute()** when you want to chain the ETL. This means that the target is used as a source to a next target, which is then the source to the next, and so on. The requirement here is that the targets are ISourceable, which allows the target to return its ISourceAdapter counterpart.
 
-Use SplitRoute() when you want to extract a source and broadcast the inputs to multiple targets. This method internally implements a producer-consumer pattern. Each source.Extract() inputs are added to blocking collection instances, each of which is assigned to its target.Load(mapper.Transform(), ...) consumer Task. SplitRoute() waits for all tasks to finish.
+Use **MergeRoute()** when you want to merge multiple sources to a single target. Each source should be paired with a mapper that returns an output compatible with the target.
 
-Use JoinRoute() when you want to join sources and map the result to a target. The joiner performs the "magic". IJoiner implementations extracts sources and then evaluates, queries and "joins" the results to a mappable input.
+Use **SplitRoute()** when you want to extract a source and broadcast the inputs to multiple targets. This method internally implements a producer-consumer pattern. Each source.Extract() inputs are added to blocking collection instances, each of which is assigned to its target.Load(mapper.Transform(), ...) consumer Task. SplitRoute() waits for all tasks to finish.
 
-Use JoinSplitRoute() when you want to join sources and then broadcast the joined inputs to multiple targets. This method internally implements a producer-consumer pattern. Each joined inputs are added to blocking collection instances, each of which is assigned to its target.Load(mapper.Transform(), ...) consumer Task. JoinSplitRoute() waits for all tasks to finish.
+Use **JoinRoute()** when you want to join sources and map the result to a target. The joiner performs the "magic". IJoiner implementations extracts sources and then evaluates, queries and "joins" the results to a mappable input.
+
+Use **JoinSplitRoute()** when you want to join sources and then broadcast the joined inputs to multiple targets. This method internally implements a producer-consumer pattern. Each joined inputs are added to blocking collection instances, each of which is assigned to its target.Load(mapper.Transform(), ...) consumer Task. JoinSplitRoute() waits for all tasks to finish.
