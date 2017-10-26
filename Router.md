@@ -16,7 +16,7 @@ Using Mendz.ETL, you create the ingredients by implementing source adapters, map
 
 The most basic is to **Route()** the ingredients, which is internally a simple call to target.Load(mapper.Transform(source.Extract(source), ...)).
 
-Use **ChainRoute()** when you want to chain the ETL. This means that the target is used as a source to a next target, which is then the source to the next, and so on. The requirement here is that the targets are ISourceable, which allows the target to return its ISourceAdapter counterpart.
+Use **ChainRoute()** when you want to chain the ETL. This means that the target is used as a source to a next target, which is then the source to the next, and so on. The requirement here is that the targets are ISourceable, which allows the target to return its ISourceAdapter counterpart. If a target is not ISourceable, it breaks the chain, and the method exits normally.
 
 Use **MergeRoute()** when you want to merge multiple sources to a single target. Each source should be paired with a mapper that returns an output compatible with the target.
 
