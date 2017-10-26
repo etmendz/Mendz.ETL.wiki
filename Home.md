@@ -23,10 +23,6 @@ IValidator | Defines a validator.
 IJoiner | Defines a joiner.
 ITargetable | Defines a targetable source.
 ISourceable | Defines a sourceable target.
-ETLSourceAdapterException | Represents a source adapter exception.
-ETLMapperException | Represents a mapper exception.
-ETLTargetAdapterException | Represents a target adapter exception.
-ETLValidatorException | Represents a validator exception.
 ETLSourceAdapterEventHandler | Represents a source adapter event handler.
 ETLSourceAdapterEventArgs | Represents a source adapter event argument.
 ETLMapperEventHandler | Represents a mapper event handler.
@@ -35,5 +31,9 @@ ETLTargetAdapterEventHandler | Represents a target adapter event handler.
 ETLTargetAdapterEventArgs | Represents a target adapter event argument.
 ETLValidatorEventHandler | Represents a validator event handler.
 ETLValidatorEventArgs | Represents a validator event argument.
+ETLSourceAdapterException | Represents a source adapter exception.
+ETLMapperException | Represents a mapper exception.
+ETLTargetAdapterException | Represents a target adapter exception.
+ETLValidatorException | Represents a validator exception.
 ## Download
 [NuGet package](https://www.nuget.org/packages/Mendz.ETL/)
