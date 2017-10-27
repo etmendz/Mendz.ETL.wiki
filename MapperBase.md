@@ -18,15 +18,15 @@ IEnumerable&lt;string&gt; Transform(IEnumerable&lt;string&gt;, DocumentSpecifica
 Name | Description
 ---- | -----------
 ETLMapperEventHandler OnMapperStart | Raised when the mapper starts.
-ETLMapperEventHandler OnMapping | Raised before the input is mapped to an output.
-ETLMapperEventHandler OnMapped | Raised after the input is mapped to an output.
+ETLMapperEventHandler OnTransforming | Raised before the input is transformed to an output.
+ETLMapperEventHandler OnTransformed | Raised after the input is transformed to an output.
 ETLMapperEventHandler OnMapperEnd | Raised when the mapper ends.
 ## Remarks
 The Transform() implementation performs the following:
 1. If set, raises OnMapperStart.
 2. For each input:  
-    a. If set, raises OnMapping.  
+    a. If set, raises OnTransforming.  
     b. Calls TransformInputToOutput().  
-    c. If set, raises OnMapped.  
+    c. If set, raises OnTransformed.  
     d. Yields the output.
 3. If set, raises OnMapperEnd.
