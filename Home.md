@@ -12,8 +12,8 @@ Name | Description
 [Router](https://github.com/etmendz/Mendz.ETL/wiki/Router) | The ETL router that provides methods to execute the ETL.
 [DocumentSpecification](https://github.com/etmendz/Mendz.ETL/wiki/DocumentSpecification) | Represents a document specification and implementation details.
 [SourceAdapterBase](https://github.com/etmendz/Mendz.ETL/wiki/SourceAdapterBase) | The base source adapter.
-MapperBase | The base mapper.
-TargetAdapterBase | The base target adapter.
+[MapperBase](https://github.com/etmendz/Mendz.ETL/wiki/MapperBase) | The base mapper.
+[TargetAdapterBase](https://github.com/etmendz/Mendz.ETL/wiki/TargetAdapterBase) | The base target adapter.
 ValidatorBase | The base validator.
 JoinerBase | The base joiner.
 ISourceAdapter | Defines a source that extracts input.
