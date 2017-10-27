@@ -14,11 +14,11 @@ None.
 ## Abstract Methods
 Name | Description
 ---- | -----------
-IEnumerable<string> ExtractInput() | Extracts the input from the source.
+IEnumerable&lt;string&gt; ExtractInput() | Extracts the input from the source.
 ## Inherited Methods
 Name | Description
 ---- | -----------
-IEnumerable<string> Extract() | Raises source adapter events, validates the source and calls ExtractInput().
+IEnumerable&lt;string&gt; Extract() | Raises source adapter events, validates the source and calls ExtractInput().
 ## Inherited Events
 Name | Description
 ---- | -----------
@@ -31,9 +31,9 @@ The Extract() implementation performs the following:
 1. If set, raises OnSourceAdapterStart.
 2. If set, calls SourceValidator.Validate(SourceSpecification). Otherwise, the source is assumed valid.
 3. If the source is valid:  
-    a. Raises OnExtracting.  
+    a. If set, raises OnExtracting.  
     b. Loops through ExtractInput().  
-    &nbsp;&nbsp;&nbsp;&nbsp;i. if set, raises OnExtracted.  
+    &nbsp;&nbsp;&nbsp;&nbsp;i. If set, raises OnExtracted.  
     &nbsp;&nbsp;&nbsp;&nbsp;ii. Yields the extracted input.  
 4. If set, raises OnSourceAdapterEnd.
 
