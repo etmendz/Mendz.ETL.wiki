@@ -31,7 +31,7 @@ The Validate() implementation performs the following:
     b. Calls ValidateDocument().  
     c. If set, raises OnValidated.  
 3. If exception is thrown:  
-    a. If IsThrowValidationException is true, rethrows the exception.
+    a. If IsThrowValidationException is true, rethrows the exception.  
     b. If IsThrowValidationException is false, sets an ETLValidatorEventArgs instance's Exception property to the exception thrown, and IsValid property to false. Implementers are encouraged to set an OnValidated event handler, which can evaluate and act on its ETLValidatorEventArgs instance's Exception and IsValid properties.
 
 By default, IsThrowValidationException is false, which is designed to let the validators and adapters complete their event sequence. ETLSourceAdapterEventArgs and ETLTargetAdapterEventArgs have the IsValid property which are set after calling Validate(). The adapters' event handlers can evaluate this property to perform status relevant operations (ex. cleanup, rollback, etc.).
