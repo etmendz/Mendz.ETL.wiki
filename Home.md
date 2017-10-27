@@ -3,7 +3,7 @@ Provides APIs for developing extract, transform and load (ETL) solutions.
 ## Announcements
 Date | Description
 ---- | -----------
-10/26/2017 | Released v1.1.0.<br />*Enhancements and documentation fix. Breaking change in IMapper. Renamed OnMapp* events to OnTransform* events. Done for method-event naming consistency.*
+10/26/2017 | Released v1.1.0.<br />*Enhancements and documentation fix. Breaking change in IMapper. Renamed OnMapp\* events to OnTransform\* events. Done for method-event naming consistency.*
 10/24/2017 | Released v1.0.0.
 ## Namespace
 Mendz.ETL
