@@ -14,7 +14,7 @@ None.
 ## Abstract Methods
 Name | Description
 ---- | -----------
-void LoadOutput(IEnumerable&lt;string&gt;) | Loads the output to the target.
+void LoadOutput(string) | Loads the output to the target.
 ## Inherited Methods
 Name | Description
 ---- | -----------
