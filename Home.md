@@ -10,7 +10,7 @@ Mendz.ETL
 Name | Description
 ---- | -----------
 [Router](https://github.com/etmendz/Mendz.ETL/wiki/Router) | The ETL router that provides methods to execute the ETL.
-[DocumentSpecification](https://github.com/etmendz/Mendz.ETL/wiki/DocumentSpecification) | Represents a document specification and implementation details.
+[DocumentSpecification](https://github.com/etmendz/Mendz.ETL/wiki/DocumentSpecification) | Represents a document specification and details.
 [SourceAdapterBase](https://github.com/etmendz/Mendz.ETL/wiki/SourceAdapterBase) | The base source adapter.
 [MapperBase](https://github.com/etmendz/Mendz.ETL/wiki/MapperBase) | The base mapper.
 [TargetAdapterBase](https://github.com/etmendz/Mendz.ETL/wiki/TargetAdapterBase) | The base target adapter.
