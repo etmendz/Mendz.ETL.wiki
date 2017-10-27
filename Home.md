@@ -35,5 +35,6 @@ ETLSourceAdapterException | Represents a source adapter exception.
 ETLMapperException | Represents a mapper exception.
 ETLTargetAdapterException | Represents a target adapter exception.
 ETLValidatorException | Represents a validator exception.
+ETLJoinerException | Represents a joiner exception.
 ## Download
 [NuGet package](https://www.nuget.org/packages/Mendz.ETL/)
