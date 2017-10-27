@@ -14,11 +14,11 @@ None.
 ## Abstract Methods
 Name | Description
 ---- | -----------
-void LoadOutput(IEnumerable<string>) | Loads the output to the target.
+void LoadOutput(IEnumerable&lt;string&gt;) | Loads the output to the target.
 ## Inherited Methods
 Name | Description
 ---- | -----------
-void Load(IEnumerable<string>) | Raises target adapter events, calls LoadOutput() and validates the target.
+void Load(IEnumerable&lt;string&gt;) | Raises target adapter events, calls LoadOutput() and validates the target.
 ## Inherited Events
 Name | Description
 ---- | -----------
