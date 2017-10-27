@@ -13,7 +13,7 @@ string TransformInputToOutput(string, DocumentSpecification, DocumentSpecificati
 ## Inherited Methods
 Name | Description
 ---- | -----------
-string TransformInputToOutput(string, DocumentSpecification, DocumentSpecification) | Raises mapper events and calls TransformInputToOutput().
+string Transform(IEnumerable&lt;string&gt;, DocumentSpecification, DocumentSpecification) | Raises mapper events and calls TransformInputToOutput().
 ## Inherited Events
 Name | Description
 ---- | -----------
