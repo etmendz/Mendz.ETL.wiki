@@ -47,7 +47,8 @@ ETLJoinerException | Represents a joiner exception.
     b. Initialize the mapper. Set any properties needed by your mapper implementation...  
     c. Initialize the target adapter and its TargetSpecification. Ex.: set TargetSpecification.Address to the path of the file to load/write to.  
     d. Call: Router.Route(source, mapper, target);
-## Advanced Steps 
+## Examples
+### Up a Notch 
 If you created your adapters and mappers to be configurable so that they can work on various documents, ETL development can become something like this (assuming you created your own XmlSourceAdapter, XsltMapper and XmlTargetAdapter; and let's say, for example, that you also created XsdValidator, an implementation of ValidatorBase):
 1. Create the source's XSD.
 2. Create the mapper's XSLT.
@@ -59,7 +60,7 @@ If you created your adapters and mappers to be configurable so that they can wor
     d. Call: Router.Route(source, mapper, target);
 
 If your program (step #4 above) is generic enough, you can re-use it for any XML transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1, #2 and #3, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
-## Any-to-Any Scenario
+### Any-to-Any Scenario
 If you want your XML source transformed to a flat file, you can create a FlatFileTargetAdapter. Then, ETL development can become something like this:
 1. Create the source's XSD.
 2. Create the mapper's XSLT, which should output the flat file compatible result.
@@ -70,5 +71,7 @@ If you want your XML source transformed to a flat file, you can create a FlatFil
     d. Call: Router.Route(source, mapper, target);
 
 If your program (step #3 above) is generic enough, you can re-use it for any XML to flat file transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1 and #2, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
+## Invent
+Mendz.ETL is an API library. It is as raw as raw can get. However, it can be as big as the what you build on top of it. You can use Mendz.ETL to establish ETL development processes for yourself, for your team, for your services, or for your organization. You can also use Mendz.ETL to create simple or advanced ETL solutions, products and even their SDKs. Mendz.ETL is an invitation to innovate.
 ## Download
 [NuGet package](https://www.nuget.org/packages/Mendz.ETL/)
