@@ -72,6 +72,6 @@ If you want your XML source transformed to a flat file, you can create a FlatFil
 
 If your program (step #3 above) is generic enough, you can re-use it for any XML to flat file transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1 and #2, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
 ## Invent
-Mendz.ETL is an API library. It is as raw as raw can get. However, it can be as big as the what you build on top of it. You can use Mendz.ETL to establish ETL development processes for yourself, for your team, for your services, or for your organization. You can also use Mendz.ETL to create simple or advanced ETL solutions, products and even their SDKs. Mendz.ETL is an invitation to innovate.
+Mendz.ETL is an API library. It is as raw as raw can get. However, it can be as big as what you build on top of it. You can use Mendz.ETL to establish ETL development processes for yourself, for your team, for your services, or for your organization. You can also use Mendz.ETL to create simple or advanced ETL solutions, products and even their SDKs. Mendz.ETL is an invitation to innovate.
 ## Download
 [NuGet package](https://www.nuget.org/packages/Mendz.ETL/)
