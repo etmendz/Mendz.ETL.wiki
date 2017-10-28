@@ -40,7 +40,7 @@ ETLValidatorException | Represents a validator exception.
 ETLJoinerException | Represents a joiner exception.
 ## Basic Steps
 1. Create a source adapter. Derive from SourceAdapterBase and implement the ExtractInput() abstract method. Ex. use SourceSpecification.Address to open the file to extract/read from.
-2. Create a mapper. Derive from MapperBase and implement the TransformInputToutput() abstract method.
+2. Create a mapper. Derive from MapperBase and implement the TransformInputToOutput() abstract method.
 3. Create a target adapter. Derive from TargetAdapterBase and implement the LoadOutput() abstract method. Ex. use TargetSpecification.Address to open the file to load/write to.
 4. Create a program to initialize your source adapter, mapper and target adapter.  
     a. Initialize the source adapter and its SourceSpecification. Ex.: set SourceSpecification.Address to the path of the file to extract/read from.  
