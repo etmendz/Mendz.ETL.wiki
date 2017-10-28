@@ -38,5 +38,26 @@ ETLMapperException | Represents a mapper exception.
 ETLTargetAdapterException | Represents a target adapter exception.
 ETLValidatorException | Represents a validator exception.
 ETLJoinerException | Represents a joiner exception.
+## Basic Steps
+1. Create a source adapter. Derive from SourceAdapterBase and implement the ExtractInput() abstract method. Ex. use SourceSpecification.Address to open the file to extract/read from.
+2. Create a mapper. Derive from MapperBase and implement the TransformInputToutput() abstract method.
+3. Create a target adapter. Derive from TargetAdapterBase and implement the LoadOutput() abstract method. Ex. use TargetSpecification.Address to open the file to load/write to.
+4. Create a program to initialize your source adapter, mapper and target adapter.  
+    a. Initialize the source adapter and its SourceSpecification. Ex.: set SourceSpecification.Address to the path of the file to extract/read from.  
+    b. Initialize the mapper. Set any properties needed by your mapper implementation...  
+    c. Initialize the target adapter and its TargetSpecification. Ex.: set TargetSpecification.Address to the path of the file to load/write to.  
+    d. Call: Router.Route(source, mapper, target);
+## Advanced Steps 
+If you created your adapters and mappers to be configurable so that they can work on various documents, ETL development can become something like this (assuming you created your own XmlSourceAdapter, XsltMapper and XmlTargetAdapter; and let's say, for example, that you also created XsdValidator, an implementation of ValidatorBase):
+1. Create the source's XSD.
+2. Create the mapper's XSLT.
+3. Create the target's XSD.
+4. Create a program that can accept the source path, target path, source XSD path, mapper XSLT path and target XSD path.  
+    a. Initialize an XmlSourceAdapter, its Validator (an instance of XsdValidator) and its SourceSpecification. Ex. set SourceSpecification.Address to the source path, SourceSpecification.Definition to the source XSD path and SourceSpecification.IsValidate = true.  
+    b. Initialize an XsltMapper and assign the mapper XSLT path to it.  
+    c. Initialize an XmlTargetAdapter, its Validator (an instance of XsdValidator) and its TargetSpecification. Ex. set TargetSpecification.Address to the target path, TargetSpecification.Definition to the target XSD path and TargetSpecification.IsValidate = true.  
+    d. Call: Router.Route(source, mapper, target);
+
+If your program (step #4 above) is generic enough, you can re-use it for any XML transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1, #2 and #3 above, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
 ## Download
 [NuGet package](https://www.nuget.org/packages/Mendz.ETL/)
