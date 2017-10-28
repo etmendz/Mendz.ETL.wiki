@@ -58,7 +58,7 @@ If you created your adapters and mappers to be configurable so that they can wor
     c. Initialize an XmlTargetAdapter, its Validator (an instance of XsdValidator) and its TargetSpecification. Ex. set TargetSpecification.Address to the target path, TargetSpecification.Definition to the target XSD path and TargetSpecification.IsValidate = true.  
     d. Call: Router.Route(source, mapper, target);
 
-If your program (step #4 above) is generic enough, you can re-use it for any XML transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1, #2 and #3 above, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
+If your program (step #4 above) is generic enough, you can re-use it for any XML transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1, #2 and #3, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
 ## Any-to-Any Scenario
 If you want your XML source transformed to a flat file, you can create a FlatFileTargetAdapter. Then, ETL development can become something like this:
 1. Create the source's XSD.
