@@ -59,5 +59,16 @@ If you created your adapters and mappers to be configurable so that they can wor
     d. Call: Router.Route(source, mapper, target);
 
 If your program (step #4 above) is generic enough, you can re-use it for any XML transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1, #2 and #3 above, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
+## Any-to-Any Scenario
+If you want your XML source transformed to a flat file, you can create a FlatFileTargetAdapter. Then, ETL development can become something like this:
+1. Create the source's XSD.
+2. Create the mapper's XSLT, which should output the flat file compatible result.
+3. Create a program that can accept the source path, target path, source XSD path and mapper XSLT path.  
+    a. Initialize an XmlSourceAdapter, its Validator (an instance of XsdValidator) and its SourceSpecification. Ex. set SourceSpecification.Address to the source path, SourceSpecification.Definition to the source XSD path and SourceSpecification.IsValidate = true.  
+    b. Initialize an XsltMapper and assign the mapper XSLT path to it.  
+    c. Initialize a FlatFileTargetAdapter and its TargetSpecification. Ex. set TargetSpecification.Address to the target path.  
+    d. Call: Router.Route(source, mapper, target);
+
+If your program (step #3 above) is generic enough, you can re-use it for any XML to flat file transformation needs for as long as you have the XSDs and XSLTs ready. Thus, future ETL development will be focused on just steps #1 and #2, and in creating jobs that will pass the appropriate parameters to your generic program, for example.
 ## Download
 [NuGet package](https://www.nuget.org/packages/Mendz.ETL/)
