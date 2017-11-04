@@ -14,7 +14,7 @@ None.
 ## Abstract Methods
 Name | Description
 ---- | -----------
-void LoadOutput(string) | Loads the output to the target.
+void LoadOutput(IEnumerable&lt;string&gt;) | Loads the output to the target.
 ## Inherited Methods
 Name | Description
 ---- | -----------
@@ -29,9 +29,11 @@ ETLTargetAdapterEventHandler OnTargetAdapterEnd | Raised when the target adapter
 ## Remarks
 The Load() implementation performs the following:
 1. If set, raises OnTargetAdapterStart.
-2. For each output:  
+2. Start producer-consumer pattern where LoadOutput() is the consumer.
+3. For each output:  
     a. If set, raises OnLoading.  
-    b. Calls LoadOutput().  
+    b. Add output to LoadOutput().  
     c. If set, raises OnLoaded.  
-3. If set, calls TargetValidator.Validate(TargetSpecification).
-4. If set, raises OnTargetAdapterEnd.
+4. Complete adding to LoadOutput().
+5. If set, calls TargetValidator.Validate(TargetSpecification).
+6. If set, raises OnTargetAdapterEnd.
