@@ -3,12 +3,13 @@ Provides APIs for developing extract, transform and load (ETL) solutions.
 ## Announcements
 Date | Description
 ---- | -----------
+11/4/2017 | Released v1.2.0.<br />*Breaking change in TargetAdapterBase. Abstract LoadOutput() method signature changed to accept IEnumerable&lt;string&gt;, allowing for better, more flexible and resource effective codes.*
 10/27/2017 | Released v1.1.1.
 10/26/2017 | Released v1.1.0.<br />*Breaking change in IMapper. Renamed OnMapp\* events to OnTransform\* events. Done for method-event naming consistency.*
 10/24/2017 | Released v1.0.0.
-## Namespace
-Mendz.ETL
-### Contents
+## Namespaces
+### Mendz.ETL
+#### Contents
 Name | Description
 ---- | -----------
 [Router](https://github.com/etmendz/Mendz.ETL/wiki/Router) | The ETL router that provides methods to execute the ETL.
@@ -38,6 +39,21 @@ ETLMapperException | Represents a mapper exception.
 ETLTargetAdapterException | Represents a target adapter exception.
 ETLValidatorException | Represents a validator exception.
 ETLJoinerException | Represents a joiner exception.
+IDataConverter | Defines a data converter.
+IDataFilter | Defines a data filter.
+IDataJoiner | Defines a data joiner.
+IDataMaker | Defines a data maker.
+IDataSplitter | Defines a data splitter.
+### Mendz.ETL.Common
+#### Contents
+Name | Description
+---- | -----------
+FullSourceAdapter | Represents a full extract source adapter.
+FullTargetAdapter | Represents a full load target adapter.
+LineSourceAdapter | Represents a line source adapter.
+LineTargetAdapter | Represents a line target adapter.
+PassThroughMapper | Represents a pass through mapper.
+EmptyDataFilter | Represents an empty data filter.
 ## Basic Steps
 1. Create a source adapter. Derive from SourceAdapterBase and implement the ExtractInput() abstract method. Ex. use SourceSpecification.Address to open the file to extract/read from.
 2. Create a mapper. Derive from MapperBase and implement the TransformInputToOutput() abstract method.
