@@ -6,11 +6,11 @@ None.
 Name | Description
 ---- | -----------
 void Route(ISourceAdapter, IMapper, ITargetAdapter) | Routes the source via mapper to target.
-void ChainRoute(ISourceAdapter, List&lt;(IMapper, ITargetAdapter)&gt;) | Chain routes the source via mapper to target, then chains the result to a mapper/target pair, then to another mapper/target pair, etc. until all mapper/target pairs are consumed.
-void MergeRoute(List&lt;(ISourceAdapter, IMapper)&gt;, ITarget) | Merge routes a collection of source/mapper pairs to a target.
-void SplitRoute(ISourceAdapter, List&lt;(IMapper, ITargetAdapter)&gt;) | Split routes a source to a collection of targets.
-void JoinRoute(IJoiner, List&lt;ISourceAdapter&gt;, IMapper, ITargetAdapter) | Joins a collection of sources then routes the result via mapper to target.
-void JoinSplitRoute(IJoiner, List&lt;ISourceAdapter&gt;, List&lt;(IMapper, ITargetAdapter)&gt;) | Joins a collection of sources then split routes the result to a collection of targets.
+void ChainRoute(ISourceAdapter, IList&lt;(IMapper, ITargetAdapter)&gt;) | Chain routes the source via mapper to target, then chains the result to a mapper/target pair, then to another mapper/target pair, etc. until all mapper/target pairs are consumed.
+void MergeRoute(IList&lt;(ISourceAdapter, IMapper)&gt;, ITarget) | Merge routes a collection of source/mapper pairs to a target.
+void SplitRoute(ISourceAdapter, IList&lt;(IMapper, ITargetAdapter)&gt;) | Split routes a source to a collection of targets.
+void JoinRoute(IJoiner, IList&lt;ISourceAdapter&gt;, IMapper, ITargetAdapter) | Joins a collection of sources then routes the result via mapper to target.
+void JoinSplitRoute(IJoiner, IList&lt;ISourceAdapter&gt;, IList&lt;(IMapper, ITargetAdapter)&gt;) | Joins a collection of sources then split routes the result to a collection of targets.
 ## Remarks
 Using Mendz.ETL, you create the ingredients by implementing source adapters, mappers, target adapters, validators and joiners. The Router provides the basic set of methods to put these ingredients together and execute the ETL.
 
