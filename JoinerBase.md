@@ -13,7 +13,7 @@ None.
 ## Abstract Methods
 Name | Description
 ---- | -----------
-IEnumerable&lt;string&gt; Join(List&lt;ISourceAdapter&gt; sources) | Joins inputs from a collection of source adapters.
+IEnumerable&lt;string&gt; Join(IList&lt;ISourceAdapter&gt; sources) | Joins inputs from a collection of source adapters.
 ## Remarks
 A joiner extracts, queries and joins multiple sources to a new mappable input.
 
