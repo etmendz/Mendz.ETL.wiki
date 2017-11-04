@@ -35,5 +35,6 @@ The Load() implementation performs the following:
     b. Add output to LoadOutput().  
     c. If set, raises OnLoaded.  
 4. Complete adding to LoadOutput().
-5. If set, calls TargetValidator.Validate(TargetSpecification).
-6. If set, raises OnTargetAdapterEnd.
+5. Wait for LoadOutput() to finish.
+6. If set, calls TargetValidator.Validate(TargetSpecification).
+7. If set, raises OnTargetAdapterEnd.
