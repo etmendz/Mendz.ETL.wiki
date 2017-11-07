@@ -3,6 +3,7 @@ Provides APIs for developing extract, transform and load (ETL) solutions.
 ## Announcements
 Date | Description
 ---- | -----------
+11/7/2017 | Released v1.2.1.
 11/4/2017 | Released v1.2.0.<br />*Added Mendz.ETL.Common and IData\* interfaces. Breaking change in TargetAdapterBase. Abstract LoadOutput() method signature changed to accept IEnumerable&lt;string&gt;, allowing for better, more flexible and resource effective codes.*
 10/27/2017 | Released v1.1.1.
 10/26/2017 | Released v1.1.0.<br />*Breaking change in IMapper. Renamed OnMapp\* events to OnTransform\* events. Done for method-event naming consistency.*
